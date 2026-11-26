@@ -75,6 +75,7 @@ body.on #full { display: block; }
         <li>ការអានផ្ទាល់ពីគំរូដើមនៅភ្នំពេញ៖ CO₂, PM2.5, សីតុណ្ហភាព, សំណើម · Live readings from the prototype in Phnom Penh: CO₂, PM2.5, temperature, humidity</li>
         <li>ដំបូន្មានជាភាសាខ្មែរ៖ ពេលណា និងរយៈពេលប៉ុន្មានដែលត្រូវបើកបង្អួច · Advice in Khmer: when to open the windows, and for how long</li>
         <li>ប្រវត្តិ និងទិន្នន័យបើកចំហ (Copernicus CAMS, Open-Meteo, Open Development Cambodia) · History and open data</li>
+        <li><a href="/khyal/data/">ទិន្នន័យបើកចំហរបស់ខ្យល់ · Khyal's own readings as open data (CC BY 4.0)</a> — available even while the monitor is offline</li>
       </ul>
     </div>
     <p class="foot">The prototype runs on a Raspberry Pi in Kyoo's room and is only online while it is switched on.
@@ -88,7 +89,11 @@ body.on #full { display: block; }
 /* The Pi's public address changes when it restarts; the Pi writes the current one to live.json in this repo. */
 const REPO_API = "https://api.github.com/repos/Saron-Borak/khyal/contents/live.json";
 const OK_HOST = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
-const SUB = (location.pathname.match(/\/(history|open)\/?$/) || [])[1] || "";
+const SUB = (location.pathname.match(/\/(history|open|report)\/?$/) || [])[1] || "";
+/* pass the screen's own options through (language, demo mode, which history view) */
+const PASS = new URLSearchParams();
+for (const [k, v] of new URLSearchParams(location.search))
+  if (["lang", "demo", "view", "m", "span", "offset", "days"].includes(k) && /^[\w-]{1,16}$/.test(v)) PASS.set(k, v);
 const $ = id => document.getElementById(id);
 let current = null, failures = 0;
 
@@ -124,8 +129,7 @@ async function connect() {
   const url = info && OK_HOST.test(info.url || "") ? info.url : null;
   if (url && await alive(url)) {
     current = url; failures = 0;
-    const lang = new URLSearchParams(location.search).get("lang");
-    const src = `${url}/${SUB}${lang ? `?lang=${lang}` : ""}`;
+    const src = `${url}/${SUB}${PASS.toString() ? `?${PASS}` : ""}`;
     $("live").src = src; $("full").href = src;
     document.body.classList.add("on");
     return;
