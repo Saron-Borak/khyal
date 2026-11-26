@@ -1,0 +1,3 @@
+time_start,minutes,co2_ppm,co2_ppm_min,co2_ppm_max,pm1_ugm3,pm25_ugm3,pm25_ugm3_max,pm10_ugm3,voc_index,nox_index,temp_c,rh_pct,pressure_hpa,pm25_outdoor_ugm3
+2026-11-20T22:00+07:00,40,,,,11.1,15.0,17.0,16.1,,,28.5,55.3,1014.1,
+2026-11-20T23:00+07:00,60,,,,9.1,12.3,14.0,13.3,,,27.2,48.7,1014.6,

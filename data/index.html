@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a50">
+<title>ខ្យល់ Khyal · Open data</title>
+<meta name="description" content="Hourly indoor air readings (CO₂, PM2.5, VOC/NOx, temperature, humidity) from the Khyal monitor in Phnom Penh, free to use under CC BY 4.0.">
+<link rel="icon" href="/khyal/icon-192.png">
+<style>
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --ink: #f4f6ff; --dim: rgba(214,222,255,.78); --faint: rgba(214,222,255,.64); --accent: #5ed3f3; --line: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.055); --good: #2fd27a; --moderate: #ffc53d; --poor: #ff8a4c; --bad: #ff5267; --out: #9fb3ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #08123a; }
+body { font-family: "Kantumruy Pro", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.5;
+  background: radial-gradient(120% 60% at 80% 0%, #15266a 0%, #0c1a4f 40%, #08123a 100%) fixed; min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 18px 20px 60px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.brand { font-size: 24px; font-weight: 700; color: var(--ink); }
+.top .sp { flex: 1; }
+.chip { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04);
+  color: var(--dim); font: 600 12.5px "Kantumruy Pro", sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+h1 { font-size: 34px; line-height: 1.2; margin-top: 26px; }
+.lead { color: var(--dim); font-size: 15.5px; max-width: 760px; margin-top: 8px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 20px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.fact small { display: block; font-size: 12px; color: var(--faint); }
+.fact b { font-size: 15px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  color: var(--accent); border: 1px solid rgba(94,211,243,.5); }
+.btn.primary { background: var(--accent); color: #08123a; border-color: var(--accent); }
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+h2 { font-size: 19px; margin: 34px 0 10px; }
+h2 span { font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .cgrid { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+.ch { position: relative; height: 210px; margin-top: 6px; touch-action: pan-y; }
+.ch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.card h3 { font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.card h3 small { font-weight: 400; color: var(--faint); font-size: 12px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--dim); margin-top: 6px; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.key i.ln { height: 2px; width: 14px; border-radius: 1px; vertical-align: 3px; }
+.key i.dash { height: 0; width: 14px; border-top: 2px dashed var(--out); border-radius: 0; background: none; vertical-align: 3px; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: #0a1440f2; border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
+  padding: 5px 9px; font-size: 12px; line-height: 16px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+.tip b { font-size: 13.5px; }
+.tip .t { color: var(--dim); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #c9d4ff; }
+.tblwrap { overflow-x: auto; }
+.lvl { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.notes { font-size: 14px; color: var(--dim); }
+.notes li { margin: 4px 0 0 18px; }
+.cite { font-size: 13.5px; background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 6px; color: var(--ink); }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--faint); }
+.empty { color: var(--faint); font-size: 14px; padding: 18px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/khyal/">ខ្យល់</a>
+    <a class="chip" href="/khyal/" id="liveLink"></a>
+    <div class="sp"></div>
+    <button class="chip" id="lang"></button>
+  </div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="facts" id="facts"></div>
+  <div class="btns">
+    <a class="btn primary" href="all-hourly.csv" download id="dlAll"></a>
+    <a class="btn" href="index.json" id="dlIdx">index.json</a>
+    <a class="btn" href="README.md" id="dlReadme">README.md</a>
+  </div>
+
+  <h2 id="hChart"></h2>
+  <div class="cgrid">
+    <div class="card"><h3>CO₂ <small>ppm</small></h3><div class="ch" id="chCo2"><svg></svg><div class="tip" hidden></div></div><div class="key" id="keyCo2"></div></div>
+    <div class="card"><h3>PM2.5 <small>µg/m³</small></h3><div class="ch" id="chPm"><svg></svg><div class="tip" hidden></div></div><div class="key" id="keyPm"></div></div>
+  </div>
+
+  <h2 id="hDays"></h2>
+  <div class="card tblwrap"><table id="days"></table></div>
+
+  <h2 id="hCols"></h2>
+  <div class="card tblwrap"><table id="cols"></table></div>
+
+  <h2 id="hUse"></h2>
+  <div class="notes" id="use"></div>
+
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let LANG = (() => { try { return localStorage.getItem("khyal_lang") || "km"; } catch (e) { return "km"; } })();
+const COLORS = { good: "#2fd27a", moderate: "#ffc53d", poor: "#ff8a4c", bad: "#ff5267" }, LEVELS = ["good", "moderate", "poor", "bad"];
+const BANDS = { co2: [800, 1200, 2000], pm25: [15, 35, 55] };
+const lvl = (k, v) => v == null ? null : LEVELS[BANDS[k].filter(x => v >= x).length];
+const T = {
+  km: { live: "ផ្ទាំងផ្ទាល់", lang: "EN", h1: "ទិន្នន័យបើកចំហ",
+    lead: "ការអានខ្យល់ក្នុងបន្ទប់រៀងរាល់ម៉ោងពីឧបករណ៍ខ្យល់ (CO₂, ធូលីល្អិត PM2.5, VOC/NOx, សីតុណ្ហភាព, សំណើម) នៅភ្នំពេញ។ ឧបករណ៍បោះពុម្ពវាដោយខ្លួនឯងរៀងរាល់យប់ ហើយអ្នកណាក៏អាចប្រើបានដោយឥតគិតថ្លៃ (CC BY 4.0)។",
+    place: "ទីតាំងបច្ចុប្បន្ន", days: "ចំនួនថ្ងៃ", hours: "ចំនួនម៉ោង", updated: "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ", licence: "អាជ្ញាប័ណ្ណ",
+    dlAll: "ទាញយកទិន្នន័យទាំងអស់ (CSV)", hChart: "7 ថ្ងៃចុងក្រោយ", hDays: "ថ្ងៃនីមួយៗ", hCols: "ជួរឈរ", hUse: "របៀបប្រើ និងដាក់ឈ្មោះប្រភព",
+    th: ["ថ្ងៃ", "ទីតាំង", "ម៉ោង", "CO₂ មធ្យម", "CO₂ ខ្ពស់បំផុត", "PM2.5 មធ្យម", "ឯកសារ"],
+    thc: ["ជួរឈរ", "ឯកតា", "ការពិពណ៌នា"], inside: "ខាងក្នុង", outside: "ខាងក្រៅ (CAMS)", avg: "មធ្យមប្រចាំម៉ោង",
+    st: { good: "ល្អ", moderate: "មធ្យម", poor: "មិនល្អ", bad: "អាក្រក់" }, none: "មិនទាន់មានថ្ងៃពេញលេញនៅឡើយទេ។ ការបោះពុម្ពលើកដំបូងនឹងកើតឡើងក្រោយពាក់កណ្តាលអធ្រាត្រ។",
+    use: ["ប្រើ ចែករំលែក និងកែសម្រួលបានដោយសេរី តាមអាជ្ញាប័ណ្ណ CC BY 4.0។ សូមដាក់ឈ្មោះប្រភពដូចខាងក្រោម៖",
+      "ជួរឈរ PM2.5 ខាងក្រៅ មកពី Copernicus Atmosphere Monitoring Service តាមរយៈ Open-Meteo.com (CC BY 4.0) មិនមែនវាស់ដោយខ្យល់ទេ។",
+      "ឧបករណ៍វាស់តម្លៃទាប មិនមែនឧបករណ៍យោងទេ។ តម្លៃមិនអាចកើតមាន (ឧ. CO₂ ក្រោម 350 ppm) ត្រូវបានដកចេញ។",
+      "មុនការសាកល្បងក្នុងថ្នាក់រៀន ឧបករណ៍ស្ថិតនៅក្នុងបន្ទប់សាកល្បងនៅផ្ទះ — មើលជួរឈរ «ទីតាំង»។"],
+    foot: "ខ្យល់ · ឧបករណ៍ត្រួតពិនិត្យខ្យល់ក្នុងថ្នាក់រៀន នៅកម្ពុជា" },
+  en: { live: "Live dashboard", lang: "ខ្មែរ", h1: "Open data",
+    lead: "Hourly indoor air readings (CO₂, PM2.5 fine dust, VOC/NOx, temperature, humidity) from the Khyal monitor in Phnom Penh. The monitor publishes them itself every night, and anyone can use them for free (CC BY 4.0).",
+    place: "Where it is now", days: "Days", hours: "Hours", updated: "Last updated", licence: "Licence",
+    dlAll: "Download all data (CSV)", hChart: "Last 7 days", hDays: "Each day", hCols: "Columns", hUse: "How to use and credit it",
+    th: ["Date", "Place", "Hours", "CO₂ avg", "CO₂ max", "PM2.5 avg", "File"],
+    thc: ["Column", "Unit", "Description"], inside: "Inside", outside: "Outside (CAMS forecast)", avg: "hourly average",
+    st: { good: "Good", moderate: "Moderate", poor: "Poor", bad: "Bad" }, none: "No complete day yet. The first files are published just after midnight.",
+    use: ["Free to use, share and adapt under CC BY 4.0. Please credit:",
+      "The outdoor PM2.5 column comes from the Copernicus Atmosphere Monitoring Service via Open-Meteo.com (CC BY 4.0); Khyal does not measure it.",
+      "Low-cost sensors, not reference instruments. Impossible values (e.g. CO₂ under 350 ppm) are removed before averaging.",
+      "Before the classroom pilot the monitor sat in a home test room — see the Place column."],
+    foot: "Khyal · a classroom air monitor from Cambodia" },
+};
+let IDX = null, ROWS = [];
+const fmt = (v, d = 0) => v == null || v === "" ? "–" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const dshort = s => { const d = new Date(s); return LANG === "km" ? `${d.getDate()}/${d.getMonth() + 1}` : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+
+function parseCsv(txt) {
+  const [h, ...lines] = txt.trim().split("\n"), cols = h.split(",");
+  return lines.map(l => { const v = l.split(","), o = {}; cols.forEach((c, i) => o[c] = c === "time_start" ? v[i] : v[i] === "" ? null : +v[i]); return o; });
+}
+function chart(el, series, k, unit) {
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip");
+  const W = svg.clientWidth || 480, H = svg.clientHeight || 210, PR = 38, PB = 20, CW = W - PR, CH = H - PB;
+  const pts = series.flatMap(s => s.pts.map(p => p.v)).filter(v => v != null);
+  if (!pts.length) { svg.innerHTML = ""; return; }
+  const t0 = Math.min(...series.flatMap(s => s.pts.map(p => p.t))), t1 = Math.max(...series.flatMap(s => s.pts.map(p => p.t))) + 3600;
+  let lo = 0, hi = Math.max(...pts, BANDS[k][0] * 1.1) * 1.08;
+  if (k === "co2") lo = Math.max(0, Math.min(...pts) - 80);
+  const X = t => (t - t0) / (t1 - t0) * CW, Y = v => 4 + (1 - (v - lo) / (hi - lo)) * (CH - 8);
+  let s = "";
+  const ed = [-1e9, ...BANDS[k], 1e9];
+  LEVELS.forEach((l, i) => { const a = Math.max(lo, ed[i]), b = Math.min(hi, ed[i + 1]); if (b > a) s += `<rect x="0" y="${Y(b)}" width="${CW}" height="${Y(a) - Y(b)}" fill="${COLORS[l]}" opacity=".07"/>`; });
+  BANDS[k].forEach((b, i) => { if (b > lo && b < hi) s += `<line x1="0" x2="${CW}" y1="${Y(b)}" y2="${Y(b)}" stroke="${COLORS[LEVELS[i + 1]]}" stroke-opacity=".6" stroke-dasharray="3 4"/><text x="${W}" y="${Y(b) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="${COLORS[LEVELS[i + 1]]}">${fmt(b)}</text>`; });
+  for (let d = Math.ceil(t0 / 86400) * 86400 - 7 * 3600; d < t1; d += 86400) if (d > t0) {
+    s += `<line x1="${X(d)}" x2="${X(d)}" y1="0" y2="${CH}" stroke="rgba(255,255,255,.08)"/><text x="${X(d) + 3}" y="${H - 5}" font-size="11" fill="rgba(214,222,255,.62)">${dshort(d * 1000)}</text>`;
+  }
+  for (const se of series) {
+    let p = "", pen = false, prev = null;
+    for (const q of se.pts) {
+      if (q.v == null || (prev && q.t - prev > 3 * 3600)) pen = false;
+      if (q.v == null) continue;
+      p += `${pen ? "L" : "M"}${X(q.t + 1800).toFixed(1)} ${Y(q.v).toFixed(1)}`; pen = true; prev = q.t;
+    }
+    s += `<path d="${p}" fill="none" stroke="${se.color}" stroke-width="${se.dash ? 1.8 : 2}" ${se.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
+  }
+  s += `<g class="hov"></g>`;
+  svg.innerHTML = s;
+  svg.setAttribute("role", "img");
+  const show = cx => {
+    const r = el.getBoundingClientRect(), x = cx - r.left, t = t0 + x / CW * (t1 - t0) - 1800;
+    const main = series[0].pts.reduce((a, q) => Math.abs(q.t - t) < Math.abs(a.t - t) ? q : a);
+    if (Math.abs(main.t - t) > 3 * 3600) { tip.hidden = true; return; }
+    const d = new Date(main.t * 1000), L = T[LANG];
+    const lines = series.map(se => { const q = se.pts.find(z => z.t === main.t); return q && q.v != null ? `<span style="color:${se.color}">${se.name}</span> <b>${fmt(q.v, k === "co2" ? 0 : 1)}</b> ${unit}` : ""; }).filter(Boolean);
+    const lv = lvl(k, main.v);
+    tip.innerHTML = `<span class="t">${dshort(main.t * 1000)} ${String(d.getHours()).padStart(2, "0")}:00</span><br>${lines.join("<br>")}${lv ? `<br><span style="color:${COLORS[lv]}">${L.st[lv]}</span>` : ""}`;
+    tip.hidden = false;
+    const px = X(main.t + 1800), tw = tip.offsetWidth;
+    tip.style.left = `${px + 12 + tw > CW ? px - tw - 12 : px + 12}px`; tip.style.top = `4px`;
+    svg.querySelector(".hov").innerHTML = main.v == null ? "" : `<line x1="${px}" x2="${px}" y1="0" y2="${CH}" stroke="rgba(255,255,255,.4)" stroke-dasharray="2 3"/><circle cx="${px}" cy="${Y(main.v)}" r="4" fill="${lv ? COLORS[lv] : "#fff"}" stroke="#08123a" stroke-width="2"/>`;
+  };
+  el.onpointermove = e => show(e.clientX);
+  el.onpointerdown = e => show(e.clientX);
+  el.onpointerleave = () => { tip.hidden = true; svg.querySelector(".hov").innerHTML = ""; };
+}
+
+function render() {
+  const L = T[LANG];
+  document.documentElement.lang = LANG;
+  $("liveLink").textContent = `← ${L.live}`; $("lang").textContent = L.lang;
+  for (const k of ["h1", "lead", "hChart", "hDays", "hCols", "hUse", "foot"]) $(k).textContent = L[k];
+  $("dlAll").textContent = `↓ ${L.dlAll}`;
+  if (!IDX) return;
+  const days = IDX.days || [], hours = days.reduce((a, d) => a + d.hours, 0);
+  $("facts").innerHTML = [[L.place, IDX.place_now], [L.days, fmt(days.length)], [L.hours, fmt(hours)], [L.updated, IDX.updated.replace("T", " ").slice(0, 16)], [L.licence, `<a href="${IDX.licence_url}">${IDX.licence}</a>`]]
+    .map(([a, b]) => `<div class="fact"><small>${a}</small><b>${b}</b></div>`).join("");
+  $("days").innerHTML = !days.length ? `<tr><td class="empty">${L.none}</td></tr>` :
+    `<tr>${L.th.map((h, i) => `<th class="${i >= 2 && i <= 5 ? "n" : ""}">${h}</th>`).join("")}</tr>` +
+    days.map(d => `<tr><td>${d.date}</td><td>${d.place}</td><td class="n">${d.hours}</td>
+      <td class="n">${d.co2_ppm_mean != null ? `<span class="lvl" style="background:${COLORS[lvl("co2", d.co2_ppm_mean)]}"></span>` : ""}${fmt(d.co2_ppm_mean)}</td>
+      <td class="n">${fmt(d.co2_ppm_max)}</td>
+      <td class="n">${d.pm25_ugm3_mean != null ? `<span class="lvl" style="background:${COLORS[lvl("pm25", d.pm25_ugm3_mean)]}"></span>` : ""}${fmt(d.pm25_ugm3_mean, 1)}</td>
+      <td><a href="${d.file}" download>CSV</a></td></tr>`).join("");
+  $("cols").innerHTML = `<tr>${L.thc.map(h => `<th>${h}</th>`).join("")}</tr>` + IDX.fields.map(f => `<tr><td><code>${f.name}</code></td><td style="white-space:nowrap">${f.unit}</td><td>${f.description}</td></tr>`).join("");
+  $("use").innerHTML = `<p>${L.use[0]}</p><div class="cite mono">${IDX.credit}. ${IDX.licence}. ${IDX.page}</div><ul>${L.use.slice(1).map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const last = ROWS.length ? Date.parse(ROWS[ROWS.length - 1].time_start) / 1000 : 0;
+  const recent = ROWS.filter(r => Date.parse(r.time_start) / 1000 > last - 7 * 86400).map(r => ({ ...r, t: Date.parse(r.time_start) / 1000 }));
+  chart($("chCo2"), [{ name: "CO₂", color: "#e9edff", pts: recent.map(r => ({ t: r.t, v: r.co2_ppm })) }], "co2", "ppm");
+  chart($("chPm"), [{ name: L.inside, color: "#e9edff", pts: recent.map(r => ({ t: r.t, v: r.pm25_ugm3 })) },
+                    { name: L.outside, color: "#9fb3ff", dash: true, pts: recent.map(r => ({ t: r.t, v: r.pm25_outdoor_ugm3 })) }], "pm25", "µg/m³");
+  const bandKey = k => LEVELS.map((l, i) => { const b = BANDS[k]; const r = i === 0 ? `< ${fmt(b[0])}` : i === 3 ? `≥ ${fmt(b[2])}` : `${fmt(b[i - 1])}–${fmt(b[i])}`; return `<span><i style="background:${COLORS[l]}"></i>${L.st[l]} ${r}</span>`; }).join("");
+  $("keyCo2").innerHTML = `<span><i class="ln" style="background:#e9edff"></i>${L.avg}</span>` + bandKey("co2");
+  $("keyPm").innerHTML = `<span><i class="ln" style="background:#e9edff"></i>${L.inside}</span><span><i class="dash"></i>${L.outside}</span>` + bandKey("pm25");
+}
+$("lang").onclick = () => { LANG = LANG === "km" ? "en" : "km"; try { localStorage.setItem("khyal_lang", LANG); } catch (e) {} render(); };
+addEventListener("resize", render);
+(async () => {
+  render();
+  try { IDX = await (await fetch(`index.json?t=${Date.now()}`, { cache: "no-store" })).json(); } catch (e) {}
+  try { ROWS = parseCsv(await (await fetch(`all-hourly.csv?t=${Date.now()}`, { cache: "no-store" })).text()); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
