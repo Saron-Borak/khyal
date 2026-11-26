@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="km" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a50">
+<title>ខ្យល់ Khyal · Live classroom air</title>
+<meta name="description" content="Khyal (ខ្យល់) — a classroom air quality monitor from Cambodia that tells teachers when to open the windows. Live readings from the prototype.">
+<link rel="icon" href="/khyal/icon-192.png">
+<link rel="apple-touch-icon" href="/khyal/icon-192.png">
+<style>
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --ink: #f4f6ff; --dim: rgba(214,222,255,.78); --faint: rgba(214,222,255,.66); --accent: #5ed3f3;
+  --good: #2fd27a; --bad: #ff5267; --line: rgba(255,255,255,.12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #08123a; }
+body { font-family: "Kantumruy Pro", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(120% 80% at 80% 0%, #15266a 0%, #0c1a4f 45%, #08123a 100%) fixed; }
+#live { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #08123a; }
+body.on #live { display: block; }
+body.on #panel { display: none; }
+#panel { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 28px 20px; }
+.card { width: 100%; max-width: 560px; }
+.brand { font-size: 44px; font-weight: 700; line-height: 1.1; }
+.brand span { font-size: 18px; font-weight: 400; color: var(--faint); margin-left: 8px; }
+.lead { font-size: 15px; color: var(--dim); margin-top: 6px; line-height: 1.55; }
+.status { display: flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 16px; border-radius: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--faint); }
+.status.wait .dot { animation: pulse 1.2s ease-in-out infinite; }
+.status.off .dot { background: var(--bad); }
+.status.ok .dot { background: var(--good); }
+@keyframes pulse { 50% { opacity: .25; } }
+.status small { display: block; color: var(--faint); font-size: 12.5px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  font-family: inherit; color: var(--accent); border: 1px solid rgba(94,211,243,.5); background: none; text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #08123a; border-color: var(--accent); }
+.about { margin-top: 30px; font-size: 13.5px; color: var(--dim); line-height: 1.65; }
+.about b { color: var(--ink); font-weight: 600; }
+.about ul { margin: 6px 0 0 18px; }
+.foot { margin-top: 26px; font-size: 12px; color: var(--faint); line-height: 1.6; }
+.foot a, .about a { color: var(--accent); text-decoration: none; }
+#full { position: fixed; right: 10px; bottom: 10px; z-index: 2; display: none; font: 600 11px "Kantumruy Pro", sans-serif;
+  color: var(--dim); background: rgba(8,18,58,.72); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; text-decoration: none; }
+body.on #full { display: block; }
+</style>
+</head>
+<body>
+<iframe id="live" title="ខ្យល់ Khyal live dashboard" allow="fullscreen"></iframe>
+<a id="full" target="_blank" rel="noopener">↗ ពេញអេក្រង់ · Full screen</a>
+
+<main id="panel">
+  <div class="card">
+    <div class="brand">ខ្យល់<span>Khyal</span></div>
+    <p class="lead">ឧបករណ៍វាស់គុណភាពខ្យល់ក្នុងថ្នាក់រៀន ដែលប្រាប់គ្រូថាពេលណាត្រូវបើកបង្អួច។<br>
+      A classroom air quality monitor that tells teachers when to open the windows.</p>
+
+    <div class="status wait" id="status"><span class="dot"></span>
+      <div><span id="stKm">កំពុងភ្ជាប់ទៅឧបករណ៍…</span><small id="stEn">Connecting to the live monitor…</small></div></div>
+    <div class="btns" id="btns" hidden>
+      <button class="btn primary" id="retry">សាកល្បងម្តងទៀត · Try again</button>
+      <a class="btn" href="https://t.me/KhyalAQ_bot" target="_blank" rel="noopener">Telegram @KhyalAQ_bot</a>
+    </div>
+
+    <div class="about">
+      <b>អ្វីដែលអ្នកនឹងឃើញ · What you'll see</b>
+      <ul>
+        <li>ការអានផ្ទាល់ពីគំរូដើមនៅភ្នំពេញ៖ CO₂, PM2.5, សីតុណ្ហភាព, សំណើម · Live readings from the prototype in Phnom Penh: CO₂, PM2.5, temperature, humidity</li>
+        <li>ដំបូន្មានជាភាសាខ្មែរ៖ ពេលណា និងរយៈពេលប៉ុន្មានដែលត្រូវបើកបង្អួច · Advice in Khmer: when to open the windows, and for how long</li>
+        <li>ប្រវត្តិ និងទិន្នន័យបើកចំហ (Copernicus CAMS, Open-Meteo, Open Development Cambodia) · History and open data</li>
+      </ul>
+    </div>
+    <p class="foot">The prototype runs on a Raspberry Pi in Kyoo's room and is only online while it is switched on.
+      Built for the Open Data × AI Venture Hackathon 2026 ·
+      <a href="https://github.com/Saron-Borak/khyal" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* The Pi's public address changes when it restarts; the Pi writes the current one to live.json in this repo. */
+const REPO_API = "https://api.github.com/repos/Saron-Borak/khyal/contents/live.json";
+const OK_HOST = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
+const SUB = (location.pathname.match(/\/(history|open)\/?$/) || [])[1] || "";
+const $ = id => document.getElementById(id);
+let current = null, failures = 0;
+
+function setStatus(kind, km, en) {
+  $("status").className = "status " + kind; $("stKm").textContent = km; $("stEn").textContent = en;
+  $("btns").hidden = kind !== "off";
+}
+function withTimeout(p, ms) { return Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error("timeout")), ms))]); }
+
+async function liveInfo() {
+  // GitHub's API has no cache delay; the copy on this site can be up to 10 minutes old
+  try {
+    const r = await withTimeout(fetch(REPO_API, { cache: "no-store", headers: { Accept: "application/vnd.github.raw+json" } }), 6000);
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  const r = await withTimeout(fetch(`/khyal/live.json?t=${Date.now()}`, { cache: "no-store" }), 6000);
+  return r.json();
+}
+async function alive(url) {
+  try { const r = await withTimeout(fetch(`${url}/api/version`, { cache: "no-store" }), 8000); return r.ok; }
+  catch (e) { return false; }
+}
+function when(t) {
+  if (!t) return "";
+  const d = new Date(t * 1000), p = n => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+async function connect() {
+  setStatus("wait", "កំពុងភ្ជាប់ទៅឧបករណ៍…", "Connecting to the live monitor…");
+  let info = null;
+  try { info = await liveInfo(); } catch (e) {}
+  const url = info && OK_HOST.test(info.url || "") ? info.url : null;
+  if (url && await alive(url)) {
+    current = url; failures = 0;
+    const lang = new URLSearchParams(location.search).get("lang");
+    const src = `${url}/${SUB}${lang ? `?lang=${lang}` : ""}`;
+    $("live").src = src; $("full").href = src;
+    document.body.classList.add("on");
+    return;
+  }
+  document.body.classList.remove("on");
+  const last = info && info.updated ? when(info.updated) : "";
+  setStatus("off", "ឧបករណ៍មិនដំណើរការឥឡូវនេះទេ" + (last ? ` (បើកចុងក្រោយ ${last})` : ""),
+    "The monitor is offline right now" + (last ? ` (last started ${last})` : "") + ". It may be switched off; please try again later.");
+}
+
+/* keep watching: if the Pi restarts, it gets a new address and we follow it */
+setInterval(async () => {
+  if (!current) return;
+  if (await alive(current)) { failures = 0; return; }
+  if (++failures >= 2) { current = null; connect(); }
+}, 60000);
+
+$("retry").onclick = connect;
+connect();
+</script>
+</body>
+</html>
