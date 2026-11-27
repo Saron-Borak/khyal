@@ -8,6 +8,9 @@
 <title>ខ្យល់ Khyal · Why it works this way</title>
 <meta name="description" content="What reviews of well-known air monitors and studies of CO₂ monitors in schools found, and what the Khyal classroom monitor does about each point.">
 <link rel="icon" href="/khyal/icon-192.png">
+<script>/* Far view (chosen on the live screen) carries over to this site; ?theme= sets it */
+(function () { try { var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("khyal_theme");
+  if (/^(light|dark|far)$/.test(q || "")) localStorage.setItem("khyal_theme", q); if (t === "far") document.documentElement.dataset.theme = "far"; } catch (e) {} })();</script>
 <style>
 @font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
   src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
@@ -81,6 +84,46 @@ td code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fo
 .todo li { margin: 6px 0 0 20px; font-size: 14.5px; }
 .srcs li { margin: 4px 0 0 20px; font-size: 13px; color: var(--dim); }
 @media (max-width: 760px) { .row { grid-template-columns: 1fr; } .row > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+/* ================= Far view theme (html[data-theme=far]): chosen on the live screen, kept on this site too =================
+   Paper, ink and one condensed typeface; colour only where it means a level. Cards give way to ruled rows. */
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("/khyal/fonts/archivo-latin-wdth.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+html[data-theme="far"] { --ink: #16181d; --dim: #4b505b; --faint: #6c717b; --accent: #16181d; --line: rgba(22,24,29,.14); --card: transparent;
+  --good: #1f7a4b; --moderate: #a86d0a; --poor: #bf4f1c; --bad: #a3203b; --out: #4b505b; }
+html[data-theme="far"], html[data-theme="far"] body { background: #efebe2; }
+html[data-theme="far"] body, html[data-theme="far"] .chip, html[data-theme="far"] button { font-family: "Archivo", "Kantumruy Pro", system-ui, sans-serif; }
+html[data-theme="far"] .wrap { padding: 0 28px 60px; }
+html[data-theme="far"] .top { background: #16181d; height: 54px; box-shadow: 0 0 0 100vmax #16181d; clip-path: inset(0 -100vmax); }
+html[data-theme="far"] .top a { color: #f4f1ea; text-decoration: none; }
+html[data-theme="far"] .brand { color: #f4f1ea; font-weight: 600; }
+html[data-theme="far"] .chip { background: none; border: 1px solid rgba(244,241,234,.35); border-radius: 3px; color: #f4f1ea; }
+html[data-theme="far"] a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html[data-theme="far"] h1 { font-size: 52px; line-height: 1.08; font-weight: 600; font-stretch: 80%; letter-spacing: -.01em; margin-top: 30px; }
+html[data-theme="far"] .lead { font-size: 17px; color: var(--dim); }
+html[data-theme="far"] h2 { font-size: 22px; font-weight: 600; font-stretch: 90%; margin: 38px 0 0; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+html[data-theme="far"] h2 span { color: var(--dim); }
+html[data-theme="far"] .card { background: none; border: 0; border-radius: 0; padding: 14px 0; }
+html[data-theme="far"] .btn { border-radius: 0; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; height: 44px; }
+html[data-theme="far"] .btn.primary { background: var(--ink); color: #f4f1ea; }
+html[data-theme="far"] .tip { background: #fbf9f5; border-color: var(--line); color: var(--ink); border-radius: 3px; box-shadow: 0 8px 22px rgba(22,24,29,.14); }
+html[data-theme="far"] th { color: var(--ink); border-bottom: 2px solid var(--ink); }
+html[data-theme="far"] td { border-bottom: 1px solid var(--line); }
+html[data-theme="far"] td code, html[data-theme="far"] .mono { color: var(--ink); }
+html[data-theme="far"] .lvl, html[data-theme="far"] .key i { border-radius: 0; }
+html[data-theme="far"] .notes { font-size: 15px; }
+html[data-theme="far"] .cite { background: none; border: 0; border-left: 5px solid var(--ink); border-radius: 0; padding: 4px 0 4px 16px; font-size: 14.5px; }
+@media (max-width: 760px) { html[data-theme="far"] .wrap { padding: 0 16px 48px; }
+  html[data-theme="far"] h1 { font-size: 38px; } }
+/* why page: each finding is a ruled two-column row, the gap and what Khyal does about it */
+html[data-theme="far"] .rows { gap: 0; margin-top: 0; }
+html[data-theme="far"] .row { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+html[data-theme="far"] .row > div { padding: 16px 20px 16px 0; font-size: 15.5px; }
+html[data-theme="far"] .row > div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+html[data-theme="far"] .row small { font-size: 12.5px; color: var(--dim); }
+html[data-theme="far"] .row .new { background: var(--ink); color: #f4f1ea; border-radius: 0; }
+html[data-theme="far"] .todo li { font-size: 16px; }
+@media (max-width: 760px) { html[data-theme="far"] .row > div + div { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line); } }
 </style>
 </head>
 <body>
