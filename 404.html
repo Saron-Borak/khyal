@@ -54,7 +54,7 @@ body.on #full { display: block; }
 </head>
 <body>
 <iframe id="live" title="ខ្យល់ Khyal live dashboard" allow="fullscreen"></iframe>
-<a id="full" target="_blank" rel="noopener">↗ ពេញអេក្រង់ · Full screen</a>
+<a id="full" target="_blank" rel="noopener">បើកពេញអេក្រង់ · Full screen</a>
 
 <main id="panel">
   <div class="card">
@@ -65,17 +65,17 @@ body.on #full { display: block; }
     <div class="status wait" id="status"><span class="dot"></span>
       <div><span id="stKm">កំពុងភ្ជាប់ទៅឧបករណ៍…</span><small id="stEn">Connecting to the live monitor…</small></div></div>
     <div class="btns" id="btns" hidden>
-      <button class="btn primary" id="retry">សាកល្បងម្តងទៀត · Try again</button>
+      <button class="btn primary" id="retry">សាកម្ដងទៀត · Try again</button>
       <a class="btn" href="https://t.me/KhyalAQ_bot" target="_blank" rel="noopener">Telegram @KhyalAQ_bot</a>
     </div>
 
     <div class="about">
       <b>អ្វីដែលអ្នកនឹងឃើញ · What you'll see</b>
       <ul>
-        <li>ការអានផ្ទាល់ពីគំរូដើមនៅភ្នំពេញ៖ CO₂, PM2.5, សីតុណ្ហភាព, សំណើម · Live readings from the prototype in Phnom Penh: CO₂, PM2.5, temperature, humidity</li>
-        <li>ដំបូន្មានជាភាសាខ្មែរ៖ ពេលណា និងរយៈពេលប៉ុន្មានដែលត្រូវបើកបង្អួច · Advice in Khmer: when to open the windows, and for how long</li>
-        <li>ប្រវត្តិ និងទិន្នន័យបើកចំហ (Copernicus CAMS, Open-Meteo, Open Development Cambodia) · History and open data</li>
-        <li><a href="/khyal/data/">ទិន្នន័យបើកចំហរបស់ខ្យល់ · Khyal's own readings as open data (CC BY 4.0)</a> — available even while the monitor is offline</li>
+        <li>លទ្ធផលវាស់ផ្ទាល់ពីឧបករណ៍គំរូនៅភ្នំពេញ៖ CO₂ PM2.5 សីតុណ្ហភាព និងសំណើម · Live readings from the prototype in Phnom Penh: CO₂, PM2.5, temperature and humidity</li>
+        <li>ដំបូន្មានជាភាសាខ្មែរថា ពេលណាគួរបើកបង្អួច និងបើកប៉ុន្មាននាទី · Advice in Khmer on when to open the windows and for how long</li>
+        <li>ប្រវត្តិ និងទិន្នន័យបើកចំហ (Copernicus CAMS, Open-Meteo, Open Development Cambodia) · History and the open data it uses</li>
+        <li><a href="/khyal/data/">លទ្ធផលវាស់របស់ឧបករណ៍ ជាទិន្នន័យបើកចំហ · Khyal's own readings as open data (CC BY 4.0)</a>, online even while the monitor is off</li>
       </ul>
     </div>
     <p class="foot">The prototype runs on a Raspberry Pi in Kyoo's room and is only online while it is switched on.
@@ -148,8 +148,8 @@ async function connect() {
   }
   document.body.classList.remove("on");
   const last = info && info.updated ? when(info.updated) : "";
-  setStatus("off", "ឧបករណ៍មិនដំណើរការឥឡូវនេះទេ" + (last ? ` (បើកចុងក្រោយ ${last})` : ""),
-    "The monitor is offline right now" + (last ? ` (last started ${last})` : "") + ". It may be switched off; please try again later.");
+  setStatus("off", "ឥឡូវនេះឧបករណ៍មិនដំណើរការទេ" + (last ? ` (ដំណើរការចុងក្រោយ ${last})` : ""),
+    "The monitor is offline right now" + (last ? ` (last started ${last})` : "") + ". It may be switched off. Try again later.");
 }
 
 /* keep watching: if the Pi restarts, it gets a new address and we follow it */
