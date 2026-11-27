@@ -38,4 +38,4 @@ Atmosphere Monitoring Service via [Open-Meteo.com](https://open-meteo.com/) (CC 
 - Empty cells mean that sensor had no valid readings in that hour; hours with no readings at all are left out.
 - `place` in index.json says where the monitor was on each day (a home test room before the classroom pilot).
 
-Last updated: 2026-11-27T02:59+07:00
+Last updated: 2026-11-28T00:20+07:00
