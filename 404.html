@@ -93,7 +93,19 @@ const SUB = (location.pathname.match(/\/(history|open|report|venue)\/?$/) || [])
 /* pass the screen's own options through (language, demo mode, which history view) */
 const PASS = new URLSearchParams();
 for (const [k, v] of new URLSearchParams(location.search))
-  if (["lang", "demo", "view", "m", "span", "offset", "days"].includes(k) && /^[\w-]{1,16}$/.test(v)) PASS.set(k, v);
+  if (["lang", "demo", "view", "m", "span", "offset", "days", "theme"].includes(k) && /^[\w-]{1,16}$/.test(v)) PASS.set(k, v);
+/* the dashboard's theme (dark or light "Daylight") is remembered here, because the Pi's address, and with it
+   the dashboard's own storage, changes when it restarts; the dashboard tells us when it is switched */
+const THEME_OK = /^(light|dark)$/;
+try {
+  if (THEME_OK.test(PASS.get("theme") || "")) localStorage.setItem("khyal_theme", PASS.get("theme"));
+  else { const t = localStorage.getItem("khyal_theme"); if (THEME_OK.test(t || "")) PASS.set("theme", t); }
+} catch (e) {}
+addEventListener("message", e => {
+  if (!current || e.origin !== current || !e.data || e.data.khyal !== "theme" || !THEME_OK.test(e.data.theme || "")) return;
+  PASS.set("theme", e.data.theme);
+  try { localStorage.setItem("khyal_theme", e.data.theme); } catch (err) {}
+});
 const $ = id => document.getElementById(id);
 let current = null, failures = 0;
 
