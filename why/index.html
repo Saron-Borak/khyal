@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="km" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a50">
+<title>ខ្យល់ Khyal · Why it works this way</title>
+<meta name="description" content="What reviews of well-known air monitors and studies of CO₂ monitors in schools found, and what the Khyal classroom monitor does about each point.">
+<link rel="icon" href="/khyal/icon-192.png">
+<style>
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
+  src: url("/khyal/fonts/kantumruy-pro-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --ink: #f4f6ff; --dim: rgba(214,222,255,.78); --faint: rgba(214,222,255,.64); --accent: #5ed3f3; --line: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.055); --good: #2fd27a; --moderate: #ffc53d; --poor: #ff8a4c; --bad: #ff5267; --out: #9fb3ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #08123a; }
+body { font-family: "Kantumruy Pro", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.5;
+  background: radial-gradient(120% 60% at 80% 0%, #15266a 0%, #0c1a4f 40%, #08123a 100%) fixed; min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 18px 20px 60px; }
+.top { display: flex; align-items: center; gap: 12px; }
+.brand { font-size: 24px; font-weight: 700; color: var(--ink); }
+.top .sp { flex: 1; }
+.chip { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.04);
+  color: var(--dim); font: 600 12.5px "Kantumruy Pro", sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+h1 { font-size: 34px; line-height: 1.2; margin-top: 26px; }
+.lead { color: var(--dim); font-size: 15.5px; max-width: 760px; margin-top: 8px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 20px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.fact small { display: block; font-size: 12px; color: var(--faint); }
+.fact b { font-size: 15px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+  color: var(--accent); border: 1px solid rgba(94,211,243,.5); }
+.btn.primary { background: var(--accent); color: #08123a; border-color: var(--accent); }
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+h2 { font-size: 19px; margin: 34px 0 10px; }
+h2 span { font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .cgrid { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+.ch { position: relative; height: 210px; margin-top: 6px; touch-action: pan-y; }
+.ch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.card h3 { font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.card h3 small { font-weight: 400; color: var(--faint); font-size: 12px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--dim); margin-top: 6px; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.key i.ln { height: 2px; width: 14px; border-radius: 1px; vertical-align: 3px; }
+.key i.dash { height: 0; width: 14px; border-top: 2px dashed var(--out); border-radius: 0; background: none; vertical-align: 3px; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: #0a1440f2; border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
+  padding: 5px 9px; font-size: 12px; line-height: 16px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+.tip b { font-size: 13.5px; }
+.tip .t { color: var(--dim); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #c9d4ff; }
+.tblwrap { overflow-x: auto; }
+.lvl { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.notes { font-size: 14px; color: var(--dim); }
+.notes li { margin: 4px 0 0 18px; }
+.cite { font-size: 13.5px; background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 6px; color: var(--ink); }
+.foot { margin-top: 40px; font-size: 12.5px; color: var(--faint); }
+.empty { color: var(--faint); font-size: 14px; padding: 18px 0; }
+</style>
+<style>
+.rows { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.row > div { padding: 12px 14px; font-size: 14.5px; }
+.row > div + div { border-left: 1px solid var(--line); }
+.row small { display: block; font-size: 12px; color: var(--faint); margin-bottom: 3px; }
+.row .src { font-size: 12px; color: var(--faint); margin-top: 4px; }
+.row .new { display: inline-block; font-size: 11.5px; font-weight: 600; color: #08123a; background: var(--accent); border-radius: 5px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
+.todo li { margin: 6px 0 0 20px; font-size: 14.5px; }
+.srcs li { margin: 4px 0 0 20px; font-size: 13px; color: var(--dim); }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr; } .row > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/khyal/">ខ្យល់</a>
+    <a class="chip" href="/khyal/" id="liveLink"></a>
+    <a class="chip" href="/khyal/data/" id="dataLink"></a>
+    <div class="sp"></div>
+    <button class="chip" id="lang"></button>
+  </div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+
+  <h2 id="hLike"></h2>
+  <div class="rows" id="like"></div>
+
+  <h2 id="hGap"></h2>
+  <div class="rows" id="gap"></div>
+
+  <h2 id="hTodo"></h2>
+  <ul class="todo" id="todo"></ul>
+
+  <h2 id="hSrc"></h2>
+  <ul class="srcs" id="srcs"></ul>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+"use strict";
+const S = {
+  aranet: ["Aranet4 HOME review (BreatheSafeAir)", "https://breathesafeair.com/aranet4-home-review/"],
+  iqair: ["IQAir AirVisual Pro review (The Gadgeteer)", "https://the-gadgeteer.com/?p=237119"],
+  kaiterra: ["Live Air by Kaiterra, App Store reviews", "https://apps.apple.com/app/id1015214276"],
+  awairTrend: ["Awair Element review (TechHive)", "https://www.techhive.com/article/3534041/awair-element-review.html"],
+  agDash: ["AirGradient ONE review (The Gadgeteer)", "https://the-gadgeteer.com/?p=449990"],
+  atSub: ["Airthings View Plus review (The Gadgeteer)", "https://the-gadgeteer.com/?p=350375"],
+  atSchool: ["Airthings for Business: schools", "https://www.airthings.com/en/schools"],
+  samhe: ["Co-designing the SAMHE Web App with pupils and staff (Citizen Science: Theory and Practice, 2023)", "https://eprints.whiterose.ac.uk/206863/"],
+  cr: ["Best indoor air quality monitors (Consumer Reports)", "https://www.consumerreports.org/home-garden/indoor-r-quality-monitors/best-indoor-r-quality-monitors-of-the-year-a7500139084/"],
+  sw: ["Classroom carbon dioxide levels up to three times above watchdog guidelines (Schools Week)", "https://schoolsweek.co.uk/classroom-carbon-dioxide-levels-three-times-above-watchdog-guidelines"],
+  ncceh: ["Pandemic experiences with manual ventilation and CO₂ sensing in schools (NCCEH evidence review)", "https://ncceh.ca/documents/evidence-review/pandemic-experiences-manual-ventilation-and-carbon-dioxide-co2-sensing"],
+  alarm: ["The easiest way to improve classroom air quality (HSM, 2024)", "https://www.hsmsearch.com/Improving-classroom-air-quality-Shawcity"],
+  awairCut: ["Awair removing features and support for older devices (Michael Tsai, 2022)", "https://mjtsai.com/blog/2022/10/19/awair-removing-features-and-support-for-older-devices/"],
+  uhooSub: ["uHoo app, App Store listing", "https://apps.apple.com/app/id1084953997"],
+  voc: ["A look at air quality monitors for home use (Green Building Advisor)", "https://www.greenbuildingadvisor.com/article/a-look-at-air-quality-monitors-for-home-use"],
+  gaps: ["Anyone else having problems with their Awair Element today? (Home Assistant forum)", "https://community.home-assistant.io/t/anyone-else-having-problems-with-their-awair-element-today/569522"],
+  small: ["AirGradient on the Wired review of the ONE", "https://www.airgradient.com/blog/wired-review-of-airgradient-one-not-recommended"],
+  epaper: ["Airthings View Plus review (AppleInsider)", "https://appleinsider.com/articles/22/08/25/airthings-view-plus-review-diagnose-air-quality-problems-easily"],
+  dfe: ["CO₂ monitors evaluation survey (Department for Education, England)", "https://dera.ioe.ac.uk/38957/1/CO2_monitors_evaluation_survey_and_applications_for_DfE-funded_air_cleaning_units.pdf"],
+};
+const T = {
+  km: { lang: "EN", live: "ទំព័រដើម", data: "ទិន្នន័យបើកចំហ",
+    h1: "ហេតុអ្វីឧបករណ៍ខ្យល់ធ្វើការបែបនេះ",
+    lead: "មុនពេលកែអេក្រង់ យើងបានអានការវាយតម្លៃលើឧបករណ៍វាស់ខ្យល់ល្បីៗ និងការសិក្សាអំពីឧបករណ៍វាស់ CO₂ នៅតាមសាលារៀន។ ទំព័រនេះបង្ហាញថា អ្នកប្រើចូលចិត្តអ្វី មិនពេញចិត្តអ្វី និងអ្វីដែលឧបករណ៍ខ្យល់ធ្វើចំពោះចំណុចនីមួយៗ។",
+    hLike: "អ្វីដែលអ្នកប្រើចូលចិត្ត", hGap: "អ្វីដែលអ្នកប្រើមិនពេញចិត្ត", hTodo: "អ្វីដែលនៅត្រូវធ្វើ", hSrc: "ប្រភព",
+    they: "អ្វីដែលគេរកឃើញ", we: "ឧបករណ៍ខ្យល់", isNew: "ថ្មី",
+    like: [
+      ["ឧបករណ៍វាស់ CO₂ មានប្រយោជន៍៖ នៅប្រទេសអង់គ្លេស 95% នៃសាលាដែលប្រើវា អាចដឹងថាពេលណាបន្ទប់ត្រូវការខ្យល់បន្ថែម។", "ឧបករណ៍ខ្យល់ផ្ដោតលើ CO₂ មុនគេ ហើយវាស់ PM2.5 ផងដែរ ព្រោះផ្សែង និងធូលីជាបញ្ហាធំនៅកម្ពុជា។", ["dfe"]],
+      ["លេខ CO₂ ធំ និងពណ៌ភ្លើងស្តុប មើលភ្លែតក៏យល់។", "ប្រអប់ CO₂ បង្ហាញលេខធំ កម្រិតជាពណ៌ រូបសញ្ញា និងពាក្យ ព្រមទាំងអត្ថន័យសុខភាពមួយបន្ទាត់។", ["aranet"]],
+      ["ខ្យល់ក្នុងបន្ទប់ និងខាងក្រៅ នៅក្បែរគ្នា។", "PM2.5 ក្នុង និងក្រៅបន្ទប់នៅក្នុងប្រអប់តែមួយ និងលើក្រាហ្វតែមួយ ព្រមទាំងពេលល្អសម្រាប់បើកបង្អួចពីការព្យាករណ៍ CAMS។", ["iqair", "kaiterra"]],
+      ["ក្រាហ្វប្រវត្តិតាមម៉ោង ថ្ងៃ និងសប្ដាហ៍។", "ប្រវត្តិតាមថ្ងៃ សប្ដាហ៍ ខែ និងឆ្នាំ សង្ខេបប្រចាំសប្ដាហ៍ និងរបាយការណ៍សម្រាប់បោះពុម្ពជូនសាលា។", ["awairTrend", "agDash"]],
+      ["មិនបាច់បង់ប្រាក់ប្រចាំខែ ហើយទាញយកទិន្នន័យខ្លួនឯងបាន។", "គ្មានការបង់ប្រាក់ប្រចាំខែ។ ទិន្នន័យនៅលើឧបករណ៍ មាន API ក្នុងបណ្ដាញ ឯកសារ CSV និងសំណុំទិន្នន័យបើកចំហរៀងរាល់យប់ (CC BY 4.0)។", ["atSub", "agDash"]],
+      ["ទំព័រសាធារណៈ និង QR កូដ សម្រាប់សាលា។", "ទំព័រ QR កូដ និងតំណសាធារណៈ ដែលអ្នកណាក៏បើកមើលតាមទូរស័ព្ទបាន។", ["atSchool"]],
+      ["សិស្សចង់ឃើញទិន្នន័យផ្ទាល់មុនគេ ហើយយល់ថារូបមុខក្រៀមក្រំគួរឲ្យខ្លាច។", "ទំព័រដើមបង្ហាញលទ្ធផលវាស់ផ្ទាល់ភ្លាម។ កម្រិតប្រើរូបសញ្ញា និងពាក្យងាយៗ គ្មានរូបមុខ។", ["samhe"]],
+    ],
+    gap: [
+      ["ពិន្ទុតែមួយពី 0 ដល់ 100 ពិបាកយល់ ហើយងាយច្រឡំជាមួយ AQI ខាងក្រៅ។", "គ្មានពិន្ទុទេ។ អេក្រង់ប្រាប់សកម្មភាពមួយជាភាសាខ្មែរងាយៗ និងមូលហេតុ។", ["cr"]],
+      ["គ្រូខ្លះបើកបង្អួចហើយ តែ CO₂ នៅតែខ្ពស់ ក៏សួរថាត្រូវធ្វើអ្វីទៀត ហើយសាលាខ្លះបិទឧបករណ៍ចោល។", "ពេល CO₂ ចុះលឿន ឧបករណ៍ដឹងថាបង្អួចកំពុងបើក ហើយប្រាប់ថានៅសល់ប៉ុន្មាននាទី។ បើ CO₂ នៅលើស 1,200 ppm អស់ 20 នាទី វាណែនាំឲ្យបើកទ្វារ បើកបង្អួចបន្ថែម ឬសម្រាកនៅខាងក្រៅ 5 នាទី។", ["sw"], true],
+      ["ការបើកបង្អួចធ្វើឲ្យបន្ទប់មិនស្រួល និងអស់ថ្លៃភ្លើងច្រើន។ ការសិក្សាជាច្រើនរកឃើញថា ភាពមិនស្រួលនេះជាហេតុផលចម្បងដែលគ្រូមិនបើកបង្អួច។", "ក្រោយបើកបង្អួច អេក្រង់ប្រាប់ថាពេលណាអាចបិទវិញបាន ដើម្បីឲ្យបន្ទប់នៅត្រជាក់ ហើយម៉ាស៊ីនត្រជាក់មិនបាច់ធ្វើការខ្លាំងពេក។", ["sw", "ncceh"], true],
+      ["សំឡេងរោទ៍រំខានការបង្រៀន។ គ្រូនៅសាលាមួយបានបិទសំឡេងរោទ៍។", "អេក្រង់ក្នុងថ្នាក់មិនដែលរោទ៍ទេ។ ការជូនដំណឹងទៅដល់ទូរស័ព្ទគ្រូតាម Telegram។", ["alarm"]],
+      ["ទិន្នន័យជាប់នៅក្នុងកម្មវិធី។ ក្រុមហ៊ុនមួយបានដកការជូនដំណឹង និងការភ្ជាប់ចេញពីឧបករណ៍ដែលអ្នកប្រើទិញរួចហើយ (2022) ហើយកម្មវិធីមួយទៀតគិតថ្លៃប្រចាំខែចាប់ពីខែទី 13។", "ឧបករណ៍ដំណើរការដោយមិនបាច់មានគណនី ឬ cloud។ លទ្ធផលវាស់រក្សាទុកនៅលើ Raspberry Pi ហើយចែករំលែកជាទិន្នន័យបើកចំហ។", ["awairCut", "uhooSub"]],
+      ["លេខ VOC ពិបាកយល់ ហើយប្រែប្រួលពេលបើកបង្អួច។", "VOC និង NOx បង្ហាញជាពាក្យ (ធម្មតា ខ្ពស់បន្តិច ខ្ពស់) ព្រមទាំងលេខសន្ទស្សន៍នៅក្បែរ។", ["voc"], true],
+      ["ពេល Wi-Fi ដាច់ ទិន្នន័យឈប់ដោយស្ងាត់ៗ ហើយក្រាហ្វមានចន្លោះទទេ។", "បើគ្មានលទ្ធផលវាស់ថ្មីអស់ 90 វិនាទី លេខនឹងស្រអាប់ ហើយអេក្រង់ប្រាប់ថាឈប់យូរប៉ុណ្ណា។", ["gaps"], true],
+      ["អេក្រង់តូច ពិបាកមើលពីចម្ងាយក្នុងបន្ទប់។", "សកម្មភាពដែលត្រូវធ្វើ ជាអក្សរធំជាងគេលើអេក្រង់ 7 អ៊ីញ ហើយ CO₂ និង PM2.5 មានព្រួញបង្ហាញថាកំពុងឡើង ឬចុះ។", ["small", "epaper"]],
+    ],
+    todo: ["ទិដ្ឋភាពពីចម្ងាយ ដែលបង្ហាញតែសកម្មភាព និង CO₂ ឲ្យសិស្សនៅខាងក្រោយថ្នាក់មើលឃើញ។",
+      "កាតមេរៀនខ្លីៗជាភាសាខ្មែរសម្រាប់គ្រូ និងសិស្ស ព្រោះការសិក្សារកឃើញថា ឧបករណ៍រួមជាមួយការបណ្ដុះបណ្ដាល ផ្ដល់លទ្ធផលល្អជាងឧបករណ៍តែឯង។",
+      "ផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវជាមួយឧបករណ៍វាស់ CO₂ ស្តង់ដារ មុនពេលសាកល្បងក្នុងថ្នាក់រៀន។"],
+    foot: "ខ្យល់ · ឧបករណ៍វាស់ខ្យល់ក្នុងថ្នាក់រៀន ពីកម្ពុជា · ស្រាវជ្រាវនៅខែវិច្ឆិកា 2026" },
+  en: { lang: "ខ្មែរ", live: "Live screen", data: "Open data",
+    h1: "Why Khyal works the way it does",
+    lead: "Before changing the screen we read reviews of well-known air monitors and studies of CO₂ monitors in schools. This page lists what people like, what they complain about, and what Khyal does about each point.",
+    hLike: "What people like", hGap: "What people complain about", hTodo: "Still to do", hSrc: "Sources",
+    they: "What people found", we: "Khyal", isNew: "New",
+    like: [
+      ["CO₂ monitors help: in England, 95% of settings using them could tell when a room needed more fresh air.", "Khyal is built around CO₂ first, and also measures PM2.5 because smoke and dust are a big problem in Cambodia.", ["dfe"]],
+      ["A big CO₂ number with traffic-light colours you can read at a glance.", "The CO₂ box shows a large number, its level as a colour, icon and word, and a one-line health meaning.", ["aranet"]],
+      ["Indoor and outdoor air side by side.", "PM2.5 inside and outside in one box and on one chart, plus the best time to open the windows from the CAMS forecast.", ["iqair", "kaiterra"]],
+      ["History graphs by hour, day and week.", "History by day, week, month and year, a weekly summary, and a printable report for the school.", ["awairTrend", "agDash"]],
+      ["No subscription, and access to your own data.", "No subscription. Data stays on the device, with a local API, CSV download and a nightly open dataset (CC BY 4.0).", ["atSub", "agDash"]],
+      ["Public dashboards and QR codes for schools.", "A QR code page and a public link anyone can open on a phone.", ["atSchool"]],
+      ["Pupils want to see live data first, and found sad faces scary.", "The home screen opens on live readings. Levels use plain icons and words, never faces.", ["samhe"]],
+    ],
+    gap: [
+      ["A single 0–100 score is hard to read and easy to confuse with the outdoor AQI.", "No score. The screen says one action in plain Khmer, and why.", ["cr"]],
+      ["Teachers whose CO₂ stayed high with the windows already open asked what they were supposed to do, and some schools switched their monitors off.", "When CO₂ falls fast, Khyal knows the windows are open and says how many minutes are left. If CO₂ stays above 1,200 ppm for 20 minutes, it suggests the door, more windows, or a 5-minute break outside.", ["sw"], true],
+      ["Open windows made rooms uncomfortable and raised energy bills. Several studies found discomfort was the main reason teachers did not respond.", "After an airing, the screen says when the windows can be closed again, so the room stays cool and the air conditioner does not work harder than it has to.", ["sw", "ncceh"], true],
+      ["Beeping alarms distract a class. Teachers in one school trial turned the alarm off.", "The classroom screen never beeps. Alerts go to the teacher's phone on Telegram.", ["alarm"]],
+      ["Data locked in an app. One brand removed notifications and integrations from devices people already owned (2022), and another app charges a subscription from month 13.", "The monitor works without an account or a cloud. Readings are kept on the Raspberry Pi and published as open data.", ["awairCut", "uhooSub"]],
+      ["VOC numbers are hard to interpret and jump when windows open.", "VOC and NOx show a word (normal, a bit high, high) with the index next to it.", ["voc"], true],
+      ["When the Wi-Fi drops, readings stop without warning and graphs get gaps.", "If no new reading arrives for 90 seconds, the numbers fade and the screen says how long it has been.", ["gaps"], true],
+      ["Small displays are hard to read from across a room.", "The action is the largest text on the 7-inch screen, and CO₂ and PM2.5 show an arrow when they are rising or falling.", ["small", "epaper"]],
+    ],
+    todo: ["A far view that shows only the action and CO₂, readable from the back of the class.",
+      "Short lesson cards in Khmer for teachers and pupils. Studies found monitors work better alongside training than on their own.",
+      "Check accuracy against a reference CO₂ meter before the classroom pilot."],
+    foot: "Khyal · a classroom air monitor from Cambodia · research done in November 2026" },
+};
+const Q = new URLSearchParams(location.search);
+let LANG = Q.get("lang") || (() => { try { return localStorage.getItem("khyal_lang") || "km"; } catch (e) { return "km"; } })();
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function rows(list, L) {
+  return list.map(([they, we, src, isNew]) => `<div class="row"><div><small>${L.they}</small>${esc(they)}
+    <div class="src">${src.map(k => `<a href="${S[k][1]}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(" · ")}</div></div>
+    <div><small>${L.we}${isNew ? `<span class="new">${L.isNew}</span>` : ""}</small>${esc(we)}</div></div>`).join("");
+}
+function render() {
+  const L = T[LANG] || T.km;
+  document.documentElement.lang = LANG;
+  $("lang").textContent = L.lang; $("liveLink").textContent = L.live; $("dataLink").textContent = L.data;
+  $("h1").textContent = L.h1; $("lead").textContent = L.lead;
+  $("hLike").textContent = L.hLike; $("hGap").textContent = L.hGap; $("hTodo").textContent = L.hTodo; $("hSrc").textContent = L.hSrc;
+  $("like").innerHTML = rows(L.like, L); $("gap").innerHTML = rows(L.gap, L);
+  $("todo").innerHTML = L.todo.map(t => `<li>${esc(t)}</li>`).join("");
+  $("srcs").innerHTML = Object.values(S).map(([n, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+  $("foot").textContent = L.foot;
+}
+$("lang").onclick = () => { LANG = LANG === "km" ? "en" : "km"; try { localStorage.setItem("khyal_lang", LANG); } catch (e) {} render(); };
+render();
+</script>
+</body>
+</html>
