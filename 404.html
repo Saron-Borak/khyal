@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/khyal/icon-192.png">
 <script>/* Far view (chosen on the live screen) carries over to this site; ?theme= sets it */
 (function () { try { var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("khyal_theme");
-  if (/^(light|dark|far|glance)$/.test(q || "")) localStorage.setItem("khyal_theme", q); if (t === "far") document.documentElement.dataset.theme = "far"; } catch (e) {} })();</script>
+  if (/^(light|dark|far|glance|pixel)$/.test(q || "")) localStorage.setItem("khyal_theme", q); if (t === "far") document.documentElement.dataset.theme = "far"; } catch (e) {} })();</script>
 <style>
 @font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
   src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
@@ -141,9 +141,9 @@ const SUB = (location.pathname.match(/\/(history|open|report|venue)\/?$/) || [])
 const PASS = new URLSearchParams();
 for (const [k, v] of new URLSearchParams(location.search))
   if (["lang", "demo", "view", "m", "span", "offset", "days", "theme"].includes(k) && /^[\w-]{1,16}$/.test(v)) PASS.set(k, v);
-/* the dashboard's theme (dark, light "Daylight", "Far view" or "Glance") is remembered here, because the Pi's address, and with it
+/* the dashboard's theme (dark, light "Daylight", "Far view", "Glance" or "8-bit Christmas") is remembered here, because the Pi's address, and with it
    the dashboard's own storage, changes when it restarts; the dashboard tells us when it is switched */
-const THEME_OK = /^(light|dark|far|glance)$/;
+const THEME_OK = /^(light|dark|far|glance|pixel)$/;
 try {
   if (THEME_OK.test(PASS.get("theme") || "")) localStorage.setItem("khyal_theme", PASS.get("theme"));
   else { const t = localStorage.getItem("khyal_theme"); if (THEME_OK.test(t || "")) PASS.set("theme", t); }
