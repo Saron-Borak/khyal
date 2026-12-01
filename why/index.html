@@ -8,9 +8,7 @@
 <title>ខ្យល់ Khyal · Why it works this way</title>
 <meta name="description" content="What reviews of well-known air monitors and studies of CO₂ monitors in schools found, and what the Khyal classroom monitor does about each point.">
 <link rel="icon" href="/khyal/icon-192.png">
-<script>/* Far view (chosen on the live screen) carries over to this site; ?theme= sets it */
-(function () { try { var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("khyal_theme");
-  if (/^(light|dark|far)$/.test(q || "")) localStorage.setItem("khyal_theme", q); if (t === "far") document.documentElement.dataset.theme = "far"; } catch (e) {} })();</script>
+
 <style>
 @font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
   src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
@@ -125,6 +123,7 @@ html[data-theme="far"] .row .new { background: var(--ink); color: #f4f1ea; borde
 html[data-theme="far"] .todo li { font-size: 16px; }
 @media (max-width: 760px) { html[data-theme="far"] .row > div + div { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line); } }
 </style>
+<link rel="stylesheet" href="/khyal/pixel.css">
 </head>
 <body>
 <div class="wrap">

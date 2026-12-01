@@ -8,9 +8,7 @@
 <title>ខ្យល់ Khyal · Open data</title>
 <meta name="description" content="Hourly indoor air readings (CO₂, PM2.5, VOC/NOx, temperature, humidity) from the Khyal monitor in Phnom Penh, free to use under CC BY 4.0.">
 <link rel="icon" href="/khyal/icon-192.png">
-<script>/* Far view (chosen on the live screen) carries over to this site; ?theme= sets it */
-(function () { try { var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("khyal_theme");
-  if (/^(light|dark|far)$/.test(q || "")) localStorage.setItem("khyal_theme", q); if (t === "far") document.documentElement.dataset.theme = "far"; } catch (e) {} })();</script>
+
 <style>
 @font-face { font-family: "Kantumruy Pro"; font-weight: 100 700; font-display: swap;
   src: url("/khyal/fonts/kantumruy-pro-khmer.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC; }
@@ -118,6 +116,7 @@ html[data-theme="far"] .ch { height: 240px; }
   html[data-theme="far"] .fact:nth-child(-n + 2) { border-top: 0; }
   html[data-theme="far"] .fact:nth-child(even) { border-left: 1px solid var(--line); padding-left: 14px; } }
 </style>
+<link rel="stylesheet" href="/khyal/pixel.css">
 </head>
 <body>
 <div class="wrap">

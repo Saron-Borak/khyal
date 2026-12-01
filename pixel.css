@@ -1,0 +1,38 @@
+/* Khyal on github.io in the 8-bit Christmas look (the one look for now): the same night colours, pixel frames and pixel
+   type as the live screen. Type: Khyal Pixel = Galmuri11 by Lee Minseo (Latin, OFL) + our own pixel Khmer, redrawn on the
+   same 12-pixel grid from Kantumruy Pro (OFL). */
+@font-face { font-family: "Khyal Pixel"; font-weight: 400; font-display: swap; src: url("/khyal/fonts/khyal-pixel-latin-400.woff2") format("woff2"); unicode-range: U+0000-177F, U+1800-19DF, U+1A00-FFFF; }
+@font-face { font-family: "Khyal Pixel"; font-weight: 700; font-display: swap; src: url("/khyal/fonts/khyal-pixel-latin-700.woff2") format("woff2"); unicode-range: U+0000-177F, U+1800-19DF, U+1A00-FFFF; }
+@font-face { font-family: "Khyal Pixel"; font-weight: 400; font-display: swap; src: url("/khyal/fonts/khyal-pixel-khmer-400.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
+@font-face { font-family: "Khyal Pixel"; font-weight: 700; font-display: swap; src: url("/khyal/fonts/khyal-pixel-khmer-700.woff2") format("woff2"); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
+:root { --ink: #fcfed6; --dim: #ccc9dc; --faint: #a89fc4; --accent: #f1d691; --line: #4a3268; --card: #1b1233;
+  --good: #6fc481; --moderate: #f1d691; --poor: #efa55a; --bad: #fa4d3a; --out: #a89fc4; }
+html, html body { background: #120c24; }
+html body { font-family: "Khyal Pixel", "Kantumruy Pro", monospace; color: var(--ink); line-height: 1.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges'%3E%3Cg fill='%234a3268'%3E%3Crect x='10' y='14' width='3' height='3'/%3E%3Crect x='62' y='40' width='3' height='3'/%3E%3Crect x='34' y='76' width='3' height='3'/%3E%3Crect x='84' y='8' width='3' height='3'/%3E%3C/g%3E%3Crect x='50' y='22' width='3' height='3' fill='%23f1d691' opacity='.5'/%3E%3C/svg%3E"); }
+html[lang="km"] body, :lang(km) { line-height: 1.8; }
+button, select, input { font-family: inherit; }
+svg { shape-rendering: crispEdges; }
+a { color: var(--accent); }
+.top { background: #000; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); border-bottom: 4px solid #4a3268; min-height: 56px; }
+.top .brand { font-size: 24px; font-weight: 700; color: var(--ink); }
+.chip, .btn { border-radius: 0; border: 2px solid #fcfed6; background: #34245a; color: #fcfed6; box-shadow: 0 3px 0 #000; font-size: 16px; font-weight: 700; height: 40px; }
+.chip { height: 36px; display: inline-flex; align-items: center; }
+.btn.primary { background: #c40300; color: #fcfed6; border-color: #fcfed6; }
+.chip:active, .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+h1 { font-size: 36px; line-height: 1.35; font-weight: 700; color: var(--ink); text-shadow: 3px 3px 0 #c40300; }
+h2 { font-size: 24px; line-height: 1.35; color: #f1d691; }
+h2::before { content: "★"; color: #fa4d3a; margin-right: 8px; }
+h2 span { font-size: 16px; }
+h3, .card h3 { font-size: 18px; }
+.card h3 small { font-size: 16px; }
+.lead, .notes, .row > div, .about, .status { font-size: 16px; font-weight: 400; }
+.card, .fact, .row, .status { background: #1b1233; border: 4px solid #fcfed6; border-radius: 0; box-shadow: inset 0 0 0 3px #000, inset 0 0 0 5px #4a3268, 0 0 0 3px #000; }
+.fact small, .key, .foot, .tip .t { font-size: 16px; font-weight: 400; }
+.fact b { font-size: 18px; }
+.key i { border-radius: 0; }
+.tip { background: #1b1233; border: 3px solid #fcfed6; border-radius: 0; color: #fcfed6; font-size: 16px; box-shadow: 4px 4px 0 #000; }
+.tip b { font-size: 18px; }
+.cite { font-size: 16px; font-weight: 400; background: #000; border: 2px dashed #4a3268; border-radius: 0; }
+.lvl, .dot { border-radius: 0; }
+table { font-size: 16px; font-weight: 400; }
