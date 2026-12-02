@@ -36,3 +36,6 @@ h3, .card h3 { font-size: 18px; }
 .cite { font-size: 16px; font-weight: 400; background: #000; border: 2px dashed #4a3268; border-radius: 0; }
 .lvl, .dot { border-radius: 0; }
 table { font-size: 16px; font-weight: 400; }
+
+/* open data table: keep dates and numbers on one line */
+#days td:first-child, #days td.n { white-space: nowrap; }
