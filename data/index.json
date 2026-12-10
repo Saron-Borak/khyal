@@ -8,7 +8,7 @@
  "timezone": "Asia/Phnom_Penh (UTC+07:00)",
  "place_now": "Home test room, Phnom Penh (before the classroom pilot)",
  "sensors": "Sensirion SCD41 (CO2), Plantower PMS7003 (PM), Sensirion SGP41 (VOC/NOx index), Bosch BME280 (temperature, humidity, pressure); Raspberry Pi 5",
- "updated": "2026-12-10T00:20+07:00",
+ "updated": "2026-12-11T00:21+07:00",
  "files": {
   "all": "all-hourly.csv",
   "readme": "README.md"
@@ -91,6 +91,15 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-10",
+   "file": "daily/2026-12-10.csv",
+   "hours": 24,
+   "place": "Home test room, Phnom Penh (before the classroom pilot)",
+   "co2_ppm_mean": 756,
+   "co2_ppm_max": 1295,
+   "pm25_ugm3_mean": 40.2
+  },
   {
    "date": "2026-12-09",
    "file": "daily/2026-12-09.csv",
